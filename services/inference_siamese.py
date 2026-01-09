@@ -91,7 +91,11 @@ weights_path = hf_hub_download(
     repo_id=SIAMESE_INDOBERT_REPO,
     filename="model_v2.safetensors"
 ) 
-state_dict = torch.load(weights_path, map_location="cpu")
+state_dict = torch.load(
+    weights_path,
+    map_location="cpu",
+    weights_only=False
+)
 model.load_state_dict(state_dict)
 model.eval()
 
