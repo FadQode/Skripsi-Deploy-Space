@@ -78,7 +78,7 @@ class SiameseIndoBert(nn.Module):
 # ============== Load Model ==============
 
 # Base encoder model name (IndoBERT)
-BASE_ENCODER = "indobenchmark/indobert-base-p1"
+BASE_ENCODER = "indobenchmark/indobert-base-p2"
 
 # Load tokenizer from base model
 tokenizer = AutoTokenizer.from_pretrained(BASE_ENCODER)
@@ -89,8 +89,8 @@ model = SiameseIndoBert(model_name=BASE_ENCODER)
 # Download and load the trained weights from HF repo
 weights_path = hf_hub_download(
     repo_id=SIAMESE_INDOBERT_REPO,
-    filename="pytorch_model.bin"  # or "model.safetensors" if using safetensors
-)
+    filename="model_v2.safetensors"
+) 
 state_dict = torch.load(weights_path, map_location="cpu")
 model.load_state_dict(state_dict)
 model.eval()
