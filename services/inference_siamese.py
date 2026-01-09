@@ -20,13 +20,9 @@ class SiameseIndoBert(nn.Module):
     Siamese network using IndoBERT as the encoder.
     Takes two text inputs and predicts binary alignment.
     """
-    def __init__(self, model_name: str, dropout: float = 0.1, hidden_dropout: float = 0.1):
+    def __init__(self, encoder, dropout: float = 0.1, hidden_dropout: float = 0.1):
         super().__init__()
-        self.encoder = AutoModel.from_pretrained(
-            model_name,
-            use_safetensors=True,
-            output_hidden_states=False
-        )
+        self.encoder =  encoder 
         hs = self.encoder.config.hidden_size
         self.dropout = nn.Dropout(dropout)
         # Classifier: takes concatenation [hA, hB, |hA-hB|, hA*hB]
