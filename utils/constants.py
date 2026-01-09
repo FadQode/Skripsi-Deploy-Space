@@ -7,6 +7,8 @@ Contains model paths and repository identifiers.
 from huggingface_hub import hf_hub_download
 
 
+
+INDOBERT_BASE = "indobenchmark/indobert-base-p2"
 INDOBERT_CLASSIFIER_REPO = "FadQ/Skripsi1-IndoberBase-Bloom-Classifier"
 SIAMESE_INDOBERT_REPO = "FadQ/Skripsi2-indobertbase-alignmentclassifier-siamese"
 

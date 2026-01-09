@@ -6,11 +6,11 @@ No Bloom label prediction is performed.
 
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 import torch
-from utils.constants import SIAMESE_INDOBERT_REPO
+from utils.constants import SIAMESE_INDOBERT_REPO, INDOBERT_BASE
 
 
 # Load model and tokenizer once at module level
-tokenizer = AutoTokenizer.from_pretrained(SIAMESE_INDOBERT_REPO)
+tokenizer = AutoTokenizer.from_pretrained(INDOBERT_BASE)
 model = AutoModelForSequenceClassification.from_pretrained(SIAMESE_INDOBERT_REPO)
 model.eval()
 
