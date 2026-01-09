@@ -81,24 +81,32 @@ class SiameseIndoBert(nn.Module):
 BASE_ENCODER = "indobenchmark/indobert-base-p2"
 
 # Load tokenizer from base model
+# tokenizer dari base model
 tokenizer = AutoTokenizer.from_pretrained(BASE_ENCODER)
 
-# Initialize model architecture
-model = SiameseIndoBert(model_name=BASE_ENCODER)
+# encoder dari repo siamese (weights fine-tuned)
+encoder = AutoModel.from_pretrained(
+    SIAMESE_INDOBERT_REPO,
+    use_safetensors=True
+)
 
-# Download and load the trained weights from HF repo
-weights_path = hf_hub_download(
+# bangun arsitektur siamese
+model = SiameseIndoBert(encoder)
+
+# load classifier weights (pt)
+classifier_path = hf_hub_download(
     repo_id=SIAMESE_INDOBERT_REPO,
-    filename="model_v2.safetensors"
-) 
-state_dict = torch.load(
-    weights_path,
+    filename="classifier.pt"
+)
+
+classifier_state = torch.load(
+    classifier_path,
     map_location="cpu",
     weights_only=False
 )
-model.load_state_dict(state_dict)
-model.eval()
 
+model.classifier.load_state_dict(classifier_state)
+model.eval()
 
 # ============== Inference ==============
 
