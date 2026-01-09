@@ -1,10 +1,12 @@
 """
 Inference service for Fine-tuned IndoBERT (sequence classification).
-Uses model.config.id2label for label decoding.
+Uses id2label.pkl from HF repo for label decoding (since config.json has generic labels).
 """
 
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from huggingface_hub import hf_hub_download
 import torch
+import pickle
 from utils.constants import INDOBERT_CLASSIFIER_REPO
 from services.alignment import is_aligned
 
@@ -14,11 +16,19 @@ tokenizer = AutoTokenizer.from_pretrained(INDOBERT_CLASSIFIER_REPO)
 model = AutoModelForSequenceClassification.from_pretrained(INDOBERT_CLASSIFIER_REPO)
 model.eval()
 
+# Load the actual id2label mapping from the Label-Encoder-Decoder folder
+id2label_path = hf_hub_download(
+    repo_id=INDOBERT_CLASSIFIER_REPO,
+    filename="Label Encoder-Decoder/id2label.pkl"
+)
+with open(id2label_path, "rb") as f:
+    id2label = pickle.load(f)
+
 
 def predict_bloom_label(text: str) -> str:
     """
     Predict Bloom label for a single text input.
-    Uses model.config.id2label for decoding.
+    Uses id2label.pkl from HF repo for decoding.
     
     Args:
         text: Input text (CLO or Sub-CLO)
@@ -38,8 +48,8 @@ def predict_bloom_label(text: str) -> str:
         outputs = model(**inputs)
         label_id = outputs.logits.argmax(dim=-1).item()
 
-    # Use model's built-in id2label mapping
-    return model.config.id2label[label_id]
+    # Use the loaded id2label mapping from pickle file
+    return id2label[label_id]
 
 
 def predict_alignment(clo: str, sub_clo: str) -> tuple[str, str, bool]:
